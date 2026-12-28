@@ -1,14 +1,111 @@
-# Developer Portfolio
+# ernestodev
 
-This repository contains the source code for my personal developer portfolio.
+Portafolio profesional personal de Ernesto Fava, orientado a presentar servicios de producción audiovisual y creación de contenido.
 
-## Tech Stack
+## Objetivo del producto
 
-- Next.js
+Construir una web de una sola página que presente el trabajo audiovisual y facilite que potenciales clientes conozcan la propuesta profesional y puedan contactar a Ernesto. La web y sus contenidos comerciales todavía están en desarrollo.
+
+## Público objetivo
+
+Personas, marcas y organizaciones que buscan servicios de producción audiovisual o creación de contenido.
+
+## Propuesta de valor
+
+Mostrar proyectos audiovisuales y el enfoque creativo de forma clara y visual, junto con los servicios profesionales. La propuesta de valor se concretará con el contenido del portafolio y las siguientes fases del proyecto.
+
+## Arquitectura funcional prevista para Home
+
+La Home será una única ruta, con navegación por anclas y estas secciones previstas:
+
+1. Header y navegación.
+2. Hero con presentación y montaje audiovisual.
+3. Galería de proyectos con miniaturas y reproducción integrada.
+4. Servicios.
+5. Enfoque creativo.
+6. Sobre mí.
+7. Contacto.
+8. Footer.
+
+Estas secciones y sus funcionalidades todavía no están implementadas.
+
+## Dirección visual aprobada
+
+La referencia aprobada es **Creative Commercial / Cinematic Editorial**: fondo oscuro Obsidian, acento verde, tipografía Inter, composiciones editoriales y modulares, protagonismo audiovisual, contraste entre superficies oscuras y claras y adaptación a escritorio y móvil. La implementación visual se realizará en una fase posterior siguiendo la propuesta de referencia y la biblioteca de componentes existente.
+
+## Stack tecnológico
+
+- Next.js con App Router
 - React
 - TypeScript
 - Tailwind CSS
+- ESLint
+- Lucide React (iconos; disponible para componentes futuros)
 
-## Status
+Las versiones concretas están fijadas en `package-lock.json`.
 
-🚧 Work in progress
+## Estructura del proyecto
+
+```text
+src/
+  app/                 # Rutas, layout y estilos globales
+  components/
+    layout/            # Componentes estructurales compartidos
+    portfolio/         # Componentes de proyectos y galería
+    sections/          # Secciones de la Home
+    ui/                # Componentes de interfaz reutilizables
+  data/                # Contenido estructurado
+  lib/                 # Utilidades compartidas
+  types/               # Tipos compartidos
+public/
+  brand/               # Recursos de marca
+  images/              # Imágenes optimizadas
+  videos/              # Referencias o archivos ligeros; no subir vídeo pesado
+docs/                  # Documentación del proyecto
+```
+
+Las carpetas de componentes, datos y utilidades son puntos de organización inicial; no contienen todavía las secciones visuales.
+
+## Instalación local
+
+Requisitos: una versión LTS compatible de Node.js (20.19+, 22.13+ o 24+) y npm. Desde la raíz del repositorio:
+
+```bash
+npm ci
+npm run dev
+```
+
+Abre `http://localhost:3000` para ver la página mínima de arranque.
+
+## Comandos
+
+```bash
+npm run dev       # servidor local
+npm run build     # compilación de producción
+npm run start     # sirve la compilación
+npm run lint      # ESLint
+npm run typecheck # comprobación de tipos TypeScript
+```
+
+## Estrategia de ramas
+
+- `main`: rama estable.
+- `dev`: rama de integración y trabajo de desarrollo.
+- Las tareas de desarrollo se realizan en ramas derivadas de `dev` o directamente en `dev`, según el alcance acordado. Los cambios integrados se revisan antes de incorporarse a `main`.
+- Este bootstrap se preparó en `dev`; no incluye merge ni publicación.
+
+## Flujo de contribución
+
+1. Actualizar la rama de trabajo desde `dev`.
+2. Mantener los cambios dentro del alcance de la tarea y evitar añadir secretos o medios pesados.
+3. Ejecutar lint, comprobación de tipos y build antes de integrar cambios.
+4. Describir los cambios y resultados de comprobación en el commit o solicitud de integración.
+5. Integrar en `dev` tras revisión; promover a `main` solo cuando se acuerde una versión estable.
+
+## Estado y próximas fases
+
+**Implementado:** configuración inicial de Next.js, React, TypeScript, Tailwind CSS y ESLint; página mínima de arranque; alias `@/*`; documentación de proyecto.
+
+**Previsto, todavía no implementado:** secciones de la Home, navegación por anclas, galería y reproducción, contenido de servicios, enfoque creativo, presentación personal, contacto y diseño responsive final.
+
+**Siguientes fases sugeridas:** incorporar la referencia visual y biblioteca de componentes al flujo de trabajo, definir tokens y base de estilos, implementar la Home por secciones, y añadir medios optimizados y comportamiento de galería según requisitos concretos.
