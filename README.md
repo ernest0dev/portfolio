@@ -87,6 +87,13 @@ npm run lint      # ESLint
 npm run typecheck # comprobación de tipos TypeScript
 ```
 
+## Documentación y gestión del proyecto
+
+- [Wiki](https://github.com/ernest0dev/portfolio/wiki): [Home](https://github.com/ernest0dev/portfolio/wiki/Home), [Product Overview](https://github.com/ernest0dev/portfolio/wiki/Product-Overview), [Architecture](https://github.com/ernest0dev/portfolio/wiki/Architecture), [Design System](https://github.com/ernest0dev/portfolio/wiki/Design-System), [Components](https://github.com/ernest0dev/portfolio/wiki/Components), [Portfolio Data Model](https://github.com/ernest0dev/portfolio/wiki/Portfolio-Data-Model), [Media Strategy](https://github.com/ernest0dev/portfolio/wiki/Media-Strategy), [Development Workflow](https://github.com/ernest0dev/portfolio/wiki/Development-Workflow), [Agent Guidelines](https://github.com/ernest0dev/portfolio/wiki/Agent-Guidelines), [Deployment](https://github.com/ernest0dev/portfolio/wiki/Deployment).
+- [GitHub Project: ernestodev — Portfolio Development](https://github.com/users/ernest0dev/projects/5)
+- [Issues](https://github.com/ernest0dev/portfolio/issues) y [Milestones](https://github.com/ernest0dev/portfolio/milestones) (M0–M6).
+- [Gestión del proyecto](docs/project-management.md): campos del Project y configuración manual de vistas.
+
 ## Estrategia de ramas
 
 - `main`: rama estable.
