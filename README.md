@@ -31,7 +31,7 @@ Estas secciones y sus funcionalidades todavía no están implementadas.
 
 ## Dirección visual aprobada
 
-La referencia aprobada es **Creative Commercial / Cinematic Editorial**: fondo oscuro Obsidian, acento verde, tipografía Inter, composiciones editoriales y modulares, protagonismo audiovisual, contraste entre superficies oscuras y claras y adaptación a escritorio y móvil. La implementación visual se realizará en una fase posterior siguiendo la propuesta de referencia y la biblioteca de componentes existente.
+La referencia aprobada es **Creative Commercial / Cinematic Editorial**: fondo oscuro Obsidian, acento verde, tipografía Inter, composiciones editoriales y modulares, protagonismo audiovisual, contraste entre superficies oscuras y claras y adaptación a escritorio y móvil. La implementación visual se realizará en una fase posterior siguiendo la propuesta de referencia y los componentes propios que se desarrollen dentro del repositorio. No se ha aprobado ni instalado una biblioteca externa de componentes.
 
 ## Stack tecnológico
 
@@ -40,7 +40,7 @@ La referencia aprobada es **Creative Commercial / Cinematic Editorial**: fondo o
 - TypeScript
 - Tailwind CSS
 - ESLint
-- Lucide React (iconos; disponible para componentes futuros)
+- Lucide React (iconos; no es una biblioteca de componentes UI; disponible para componentes futuros)
 
 Las versiones concretas están fijadas en `package-lock.json`.
 
@@ -68,7 +68,7 @@ Las carpetas de componentes, datos y utilidades son puntos de organización inic
 
 ## Instalación local
 
-Requisitos: una versión LTS compatible de Node.js (20.19+, 22.13+ o 24+) y npm. Desde la raíz del repositorio:
+Requisitos: Node.js 24 LTS (24.x) y npm. El archivo `.nvmrc` fija la versión principal `24`. Desde la raíz del repositorio:
 
 ```bash
 npm ci
@@ -76,6 +76,10 @@ npm run dev
 ```
 
 Abre `http://localhost:3000` para ver la página mínima de arranque.
+
+### Gestor de paquetes
+
+npm es el único gestor oficial. Usa `npm ci` para instalaciones reproducibles y `npm install` cuando sea necesario incorporar dependencias. No se utiliza pnpm ni se genera `pnpm-lock.yaml`.
 
 ## Comandos
 
@@ -115,4 +119,4 @@ npm run typecheck # comprobación de tipos TypeScript
 
 **Previsto, todavía no implementado:** secciones de la Home, navegación por anclas, galería y reproducción, contenido de servicios, enfoque creativo, presentación personal, contacto y diseño responsive final.
 
-**Siguientes fases sugeridas:** incorporar la referencia visual y biblioteca de componentes al flujo de trabajo, definir tokens y base de estilos, implementar la Home por secciones, y añadir medios optimizados y comportamiento de galería según requisitos concretos.
+**Siguientes fases sugeridas:** incorporar la referencia visual y los componentes propios al flujo de trabajo; evaluar una posible biblioteca externa solo con aprobación explícita; definir tokens y base de estilos, implementar la Home por secciones, y añadir medios optimizados y comportamiento de galería según requisitos concretos.
