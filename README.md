@@ -145,9 +145,29 @@ El cuerpo y el pie del commit son opcionales.
 
 Para relacionar una Issue con un commit o Pull Request, usar `Refs #<número>`; esta referencia es informativa y no cierra la Issue.
 
-Los keywords de cierre de GitHub (`Closes #<número>`, `Fixes #<número>`, `Resolve #<número>`) solo cierran una Issue automáticamente cuando el commit o Pull Request se fusiona en la rama predeterminada del repositorio (`main`). Como este proyecto integra los cambios primero en `dev`, fusionar un Pull Request en `dev` no cierra la Issue asociada.
+Los keywords de cierre de GitHub (`Closes #<número>`, `Fixes #<número>`, `Resolves #<número>`) activan el cierre automático cuando el cambio se integra en la rama predeterminada del repositorio (`main`). Fusionar un Pull Request en `dev` no cierra la Issue asociada.
 
-Cuando una Issue se completa en `dev` pero el cambio aún no se ha promovido a `main`, la Issue permanece abierta hasta que el cambio correspondiente se integre en `main` y se active el cierre automático, o hasta que se cierre manualmente tras revisión humana. El cierre de Issues siempre queda bajo control humano cuando corresponda.
+Pautas aplicables:
+
+1. `Refs #n` es una referencia informativa y no cierra la Issue.
+2. `Closes #n`, `Fixes #n` y `Resolves #n` cierran automáticamente la Issue cuando el cambio se integra en `main`.
+3. Fusionar un PR en `dev` no cierra la Issue.
+4. Si el cambio llega posteriormente a `main` mediante una promoción de `dev`, el PR o commit que efectivamente se integre en `main` debe incluir la referencia de cierre correspondiente.
+5. No se debe asumir que una referencia incluida únicamente en el PR original hacia `dev` se trasladará y ejecutará automáticamente durante una promoción posterior.
+6. El cierre manual de Issues sigue sujeto a revisión y control humano.
+
+Cuando una Issue se completa en `dev` pero el cambio aún no se ha promovido a `main`, la Issue permanece abierta hasta que el cambio correspondiente se integre en `main` y se active el cierre automático, o hasta que se cierre manualmente tras revisión humana.
+
+### Revisión de Pull Requests
+
+La revisión debe comprobar:
+
+- Correspondencia entre los cambios y el alcance de la Issue.
+- Cumplimiento de los criterios de aceptación.
+- Calidad y coherencia de la implementación o documentación.
+- Resultados de las comprobaciones pertinentes.
+- Posibles regresiones o efectos no deseados.
+- Evidencias visuales cuando el cambio afecte a la interfaz.
 
 ### Nombres de ramas
 

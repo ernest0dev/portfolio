@@ -14,6 +14,7 @@ Marca el tipo de cambio de este Pull Request:
 Para relacionar correctamente la Issue con este Pull Request:
 - Menciona la Issue en la descripción (por ejemplo, `Refs #<número>`); esta referencia es informativa y no cierra la Issue.
 - Los keywords de cierre (`Closes #<número>`, `Fixes #<número>`, `Resolve #<número>`) solo cierran una Issue automáticamente cuando el cambio se fusiona en la rama predeterminada del repositorio (`main`). Como este proyecto integra primero en `dev`, fusionar en `dev` no cierra la Issue asociada.
+- Si el cambio llega posteriormente a `main` mediante una promoción de `dev`, el PR o commit que se integre en `main` debe incluir la referencia de cierre correspondiente; no se debe asumir que una referencia incluida únicamente en el PR original hacia `dev` se trasladará automáticamente.
 - No cierres la Issue manualmente antes de la revisión y fusión del Pull Request.
 
 ## Resumen
@@ -52,10 +53,21 @@ Cuando el cambio afecte la interfaz de usuario, adjunta capturas de pantalla o g
 
 Lista lo que aún no está resuelto, limitaciones conocidas y decisiones que necesitan aprobación humana antes de la integración.
 
+## Pautas de revisión
+
+La revisión debe comprobar:
+
+- Correspondencia entre los cambios y el alcance de la Issue.
+- Cumplimiento de los criterios de aceptación.
+- Calidad y coherencia de la implementación o documentación.
+- Resultados de las comprobaciones pertinentes.
+- Posibles regresiones o efectos no deseados.
+- Evidencias visuales cuando el cambio afecte a la interfaz.
+
 ## Lista de verificación previa a la fusión
 
 - [ ] La rama está basada en la versión actualizada de `dev`.
-- [ ] La rama está actualizada con `dev` (sin commits pendientes de integración).
+- [ ] No quedan cambios de `dev` pendientes de incorporar a la rama de trabajo.
 - [ ] Los cambios están dentro del alcance de la Issue vinculada.
 - [ ] No se incluyen secretos, claves API ni medios pesados.
 - [ ] El mensaje del commit sigue la convención `tipo(ámbito): descripción`.
