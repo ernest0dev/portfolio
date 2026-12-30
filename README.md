@@ -104,16 +104,80 @@ npm run typecheck # comprobación de tipos TypeScript
 - `dev`: rama de integración y trabajo de desarrollo.
 - Cada tarea se trabaja en una rama de funcionalidad derivada de `dev` y se presenta mediante Pull Request hacia `dev`.
 - Ningún agente integra cambios directamente en `main`. La promoción de `dev` a `main` requiere revisión y aprobación humana.
-- Este bootstrap se preparó en `dev`; no incluye merge ni publicación.
+- Los cambios se integran en `dev` tras revisión y aprobación del Pull Request vinculado.
 
 ## Flujo de contribución
 
 1. Elegir una Issue revisada y crear una rama desde `dev`.
-2. Asignar un único agente responsable principal; coordinar para evitar que agentes editen simultáneamente los mismos archivos.
-3. Mantener los cambios dentro del alcance de la Issue y evitar añadir secretos o medios pesados.
-4. Ejecutar lint, comprobación de tipos y build antes de abrir el Pull Request.
-5. Abrir un Pull Request hacia `dev`, enlazar la Issue y describir cambios y comprobaciones.
-6. Integrar en `dev` después de revisión; promover a `main` solo con aprobación humana.
+2. Mantener la rama actualizada con `dev` antes de abrir el Pull Request. El procedimiento recomendado es fusionar los cambios recientes de `dev` en la rama de trabajo y resolver cualquier conflicto. No se recomienda rebase sobre ramas compartidas o publicadas, ni usar force push.
+3. Asignar un único agente responsable principal; coordinar para evitar que agentes editen simultáneamente los mismos archivos.
+4. Mantener los cambios dentro del alcance de la Issue y evitar añadir secretos o medios pesados.
+5. Ejecutar las comprobaciones pertinentes según el tipo y alcance del cambio antes de abrir el Pull Request.
+6. Abrir un Pull Request hacia `dev`, enlazar la Issue y describir cambios y comprobaciones.
+7. Integrar en `dev` después de revisión; promover a `main` solo con aprobación humana.
+
+## Convenciones de commits y nombres de ramas
+
+### Mensajes de commit
+
+Se utilizan commits al estilo [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+tipo(ámbito): descripción
+```
+
+El ámbito es opcional. Cuando no aplica, se omite junto con los paréntesis.
+
+Tipos permitidos: `feat`, `fix`, `docs`, `chore`, `style`, `refactor`, `test`, `ci`, `build`, `revert`.
+
+Ejemplos:
+
+```
+feat(portfolio): add project gallery
+fix(contact): correct form validation
+docs(readme): clarify branch workflow
+chore: update dependencies
+```
+
+El cuerpo y el pie del commit son opcionales.
+
+### Referencia y cierre de Issues
+
+Para relacionar una Issue con un commit o Pull Request, usar `Refs #<número>`; esta referencia es informativa y no cierra la Issue.
+
+Los keywords de cierre de GitHub (`Closes #<número>`, `Fixes #<número>`, `Resolves #<número>`) activan el cierre automático cuando el cambio se integra en la rama predeterminada del repositorio (`main`). Fusionar un Pull Request en `dev` no cierra la Issue asociada.
+
+Pautas aplicables:
+
+1. `Refs #n` es una referencia informativa y no cierra la Issue.
+2. `Closes #n`, `Fixes #n` y `Resolves #n` cierran automáticamente la Issue cuando el cambio se integra en `main`.
+3. Fusionar un PR en `dev` no cierra la Issue.
+4. Si el cambio llega posteriormente a `main` mediante una promoción de `dev`, el PR o commit que efectivamente se integre en `main` debe incluir la referencia de cierre correspondiente.
+5. No se debe asumir que una referencia incluida únicamente en el PR original hacia `dev` se trasladará y ejecutará automáticamente durante una promoción posterior.
+6. El cierre manual de Issues sigue sujeto a revisión y control humano.
+
+Cuando una Issue se completa en `dev` pero el cambio aún no se ha promovido a `main`, la Issue permanece abierta hasta que el cambio correspondiente se integre en `main` y se active el cierre automático, o hasta que se cierre manualmente tras revisión humana.
+
+### Revisión de Pull Requests
+
+La revisión debe comprobar:
+
+- Correspondencia entre los cambios y el alcance de la Issue.
+- Cumplimiento de los criterios de aceptación.
+- Calidad y coherencia de la implementación o documentación.
+- Resultados de las comprobaciones pertinentes.
+- Posibles regresiones o efectos no deseados.
+- Evidencias visuales cuando el cambio afecte a la interfaz.
+
+### Nombres de ramas
+
+Las ramas de trabajo se nombran como `<tipo>/<descripcion-corta>` y se crean siempre desde `dev`.
+
+Prefijos recomendados: `feature/`, `fix/`, `docs/`, `chore/`, `refactor/`, `test/`, `ci/`, `build/`.
+
+Ejemplos: `docs/readme-update`, `feature/home-section`, `fix/navbar-links`.
+
+Una rama solo se elimina tras fusionar su Pull Request en `dev` y verificar que no contiene commits únicos.
 
 ## Estado y próximas fases
 
