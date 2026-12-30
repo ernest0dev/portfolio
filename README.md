@@ -104,16 +104,49 @@ npm run typecheck # comprobación de tipos TypeScript
 - `dev`: rama de integración y trabajo de desarrollo.
 - Cada tarea se trabaja en una rama de funcionalidad derivada de `dev` y se presenta mediante Pull Request hacia `dev`.
 - Ningún agente integra cambios directamente en `main`. La promoción de `dev` a `main` requiere revisión y aprobación humana.
-- Este bootstrap se preparó en `dev`; no incluye merge ni publicación.
+- Los cambios se integran en `dev` tras revisión y aprobación del Pull Request vinculado. Los PRs #36 y #37 ya están integrados en `dev`.
 
 ## Flujo de contribución
 
 1. Elegir una Issue revisada y crear una rama desde `dev`.
-2. Asignar un único agente responsable principal; coordinar para evitar que agentes editen simultáneamente los mismos archivos.
-3. Mantener los cambios dentro del alcance de la Issue y evitar añadir secretos o medios pesados.
-4. Ejecutar lint, comprobación de tipos y build antes de abrir el Pull Request.
-5. Abrir un Pull Request hacia `dev`, enlazar la Issue y describir cambios y comprobaciones.
-6. Integrar en `dev` después de revisión; promover a `main` solo con aprobación humana.
+2. Mantener la rama actualizada con `dev` antes de abrir el Pull Request (fusionar o rebase sobre `dev` y resolver conflictos).
+3. Asignar un único agente responsable principal; coordinar para evitar que agentes editen simultáneamente los mismos archivos.
+4. Mantener los cambios dentro del alcance de la Issue y evitar añadir secretos o medios pesados.
+5. Ejecutar lint, comprobación de tipos y build antes de abrir el Pull Request.
+6. Abrir un Pull Request hacia `dev`, enlazar la Issue y describir cambios y comprobaciones.
+7. Integrar en `dev` después de revisión; promover a `main` solo con aprobación humana.
+
+## Convenciones de commits y nombres de ramas
+
+### Mensajes de commit
+
+Se utilizan commits al estilo [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<tipo>[<ámbito>]: <descripción>
+```
+
+Tipos permitidos: `feat`, `fix`, `docs`, `chore`, `style`, `refactor`, `test`, `ci`, `build`, `revert`.
+
+El cuerpo y el pie son opcionales. Para cerrar una Issue automáticamente al fusionar el Pull Request, usar `Closes #<número>` en el cuerpo del commit o del Pull Request; para referenciar sin cerrar, usar `Refs #<número>`.
+
+Ejemplo:
+
+```
+docs: update repository documentation and workflow
+
+Closes #4
+```
+
+### Nombres de ramas
+
+Las ramas de trabajo se nombran como `<tipo>/<descripcion-corta>` y se crean siempre desde `dev`.
+
+Prefijos recomendados: `feature/`, `fix/`, `docs/`, `chore/`, `refactor/`, `test/`, `ci/`, `build/`.
+
+Ejemplos: `docs/readme-update`, `feature/home-section`, `fix/navbar-links`.
+
+Una rama solo se elimina tras fusionar su Pull Request en `dev` y verificar que no contiene commits únicos.
 
 ## Estado y próximas fases
 

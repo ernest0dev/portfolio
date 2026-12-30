@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Convenciones del proyecto (ernestodev Portfolio)
+
+- Rama estable: `main`. Rama de integración: `dev`. Las tareas se desarrollan en ramas independientes creadas desde `dev` (`<tipo>/<descripcion-corta>`) y se integran en `dev` mediante Pull Request tras revisión.
+- `main` no recibe cambios directos de tareas; su promoción requiere revisión y aprobación humana.
+- Mensajes de commit al estilo Conventional Commits: `<tipo>[<ámbito>]: <descripción>` (tipos: feat, fix, docs, chore, style, refactor, test, ci, build, revert). Cerrar Issues con `Closes #<número>`; referenciarlas con `Refs #<número>`.
+- El CV (`docs/cv.md`) permanece fuera del repositorio como documento personal; no se commitea ni se sube a GitHub.
