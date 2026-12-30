@@ -10,7 +10,6 @@ Marca el tipo de cambio de este Pull Request:
 ## Issue relacionada
 
 - Issue: #<número>
-- Estado de la Issue: abierta / en revisión / cerrada
 
 Para relacionar correctamente la Issue con este Pull Request:
 - Menciona la Issue en la descripción (por ejemplo, `Refs #<número>`); esta referencia es informativa y no cierra la Issue.

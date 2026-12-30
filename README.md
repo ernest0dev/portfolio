@@ -112,7 +112,7 @@ npm run typecheck # comprobación de tipos TypeScript
 2. Mantener la rama actualizada con `dev` antes de abrir el Pull Request. El procedimiento recomendado es fusionar los cambios recientes de `dev` en la rama de trabajo y resolver cualquier conflicto. No se recomienda rebase sobre ramas compartidas o publicadas, ni usar force push.
 3. Asignar un único agente responsable principal; coordinar para evitar que agentes editen simultáneamente los mismos archivos.
 4. Mantener los cambios dentro del alcance de la Issue y evitar añadir secretos o medios pesados.
-5. Ejecutar lint, comprobación de tipos y build antes de abrir el Pull Request.
+5. Ejecutar las comprobaciones pertinentes según el tipo y alcance del cambio antes de abrir el Pull Request.
 6. Abrir un Pull Request hacia `dev`, enlazar la Issue y describir cambios y comprobaciones.
 7. Integrar en `dev` después de revisión; promover a `main` solo con aprobación humana.
 
