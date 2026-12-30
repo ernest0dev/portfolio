@@ -102,16 +102,18 @@ npm run typecheck # comprobación de tipos TypeScript
 
 - `main`: rama estable.
 - `dev`: rama de integración y trabajo de desarrollo.
-- Las tareas de desarrollo se realizan en ramas derivadas de `dev` o directamente en `dev`, según el alcance acordado. Los cambios integrados se revisan antes de incorporarse a `main`.
+- Cada tarea se trabaja en una rama de funcionalidad derivada de `dev` y se presenta mediante Pull Request hacia `dev`.
+- Ningún agente integra cambios directamente en `main`. La promoción de `dev` a `main` requiere revisión y aprobación humana.
 - Este bootstrap se preparó en `dev`; no incluye merge ni publicación.
 
 ## Flujo de contribución
 
-1. Actualizar la rama de trabajo desde `dev`.
-2. Mantener los cambios dentro del alcance de la tarea y evitar añadir secretos o medios pesados.
-3. Ejecutar lint, comprobación de tipos y build antes de integrar cambios.
-4. Describir los cambios y resultados de comprobación en el commit o solicitud de integración.
-5. Integrar en `dev` tras revisión; promover a `main` solo cuando se acuerde una versión estable.
+1. Elegir una Issue revisada y crear una rama desde `dev`.
+2. Asignar un único agente responsable principal; coordinar para evitar que agentes editen simultáneamente los mismos archivos.
+3. Mantener los cambios dentro del alcance de la Issue y evitar añadir secretos o medios pesados.
+4. Ejecutar lint, comprobación de tipos y build antes de abrir el Pull Request.
+5. Abrir un Pull Request hacia `dev`, enlazar la Issue y describir cambios y comprobaciones.
+6. Integrar en `dev` después de revisión; promover a `main` solo con aprobación humana.
 
 ## Estado y próximas fases
 
