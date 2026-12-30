@@ -104,12 +104,12 @@ npm run typecheck # comprobación de tipos TypeScript
 - `dev`: rama de integración y trabajo de desarrollo.
 - Cada tarea se trabaja en una rama de funcionalidad derivada de `dev` y se presenta mediante Pull Request hacia `dev`.
 - Ningún agente integra cambios directamente en `main`. La promoción de `dev` a `main` requiere revisión y aprobación humana.
-- Los cambios se integran en `dev` tras revisión y aprobación del Pull Request vinculado. Los PRs #36 y #37 ya están integrados en `dev`.
+- Los cambios se integran en `dev` tras revisión y aprobación del Pull Request vinculado.
 
 ## Flujo de contribución
 
 1. Elegir una Issue revisada y crear una rama desde `dev`.
-2. Mantener la rama actualizada con `dev` antes de abrir el Pull Request (fusionar o rebase sobre `dev` y resolver conflictos).
+2. Mantener la rama actualizada con `dev` antes de abrir el Pull Request. El procedimiento recomendado es fusionar los cambios recientes de `dev` en la rama de trabajo y resolver cualquier conflicto. No se recomienda rebase sobre ramas compartidas o publicadas, ni usar force push.
 3. Asignar un único agente responsable principal; coordinar para evitar que agentes editen simultáneamente los mismos archivos.
 4. Mantener los cambios dentro del alcance de la Issue y evitar añadir secretos o medios pesados.
 5. Ejecutar lint, comprobación de tipos y build antes de abrir el Pull Request.
@@ -123,20 +123,31 @@ npm run typecheck # comprobación de tipos TypeScript
 Se utilizan commits al estilo [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
-<tipo>[<ámbito>]: <descripción>
+tipo(ámbito): descripción
 ```
+
+El ámbito es opcional. Cuando no aplica, se omite junto con los paréntesis.
 
 Tipos permitidos: `feat`, `fix`, `docs`, `chore`, `style`, `refactor`, `test`, `ci`, `build`, `revert`.
 
-El cuerpo y el pie son opcionales. Para cerrar una Issue automáticamente al fusionar el Pull Request, usar `Closes #<número>` en el cuerpo del commit o del Pull Request; para referenciar sin cerrar, usar `Refs #<número>`.
-
-Ejemplo:
+Ejemplos:
 
 ```
-docs: update repository documentation and workflow
-
-Closes #4
+feat(portfolio): add project gallery
+fix(contact): correct form validation
+docs(readme): clarify branch workflow
+chore: update dependencies
 ```
+
+El cuerpo y el pie del commit son opcionales.
+
+### Referencia y cierre de Issues
+
+Para relacionar una Issue con un commit o Pull Request, usar `Refs #<número>`; esta referencia es informativa y no cierra la Issue.
+
+Los keywords de cierre de GitHub (`Closes #<número>`, `Fixes #<número>`, `Resolve #<número>`) solo cierran una Issue automáticamente cuando el commit o Pull Request se fusiona en la rama predeterminada del repositorio (`main`). Como este proyecto integra los cambios primero en `dev`, fusionar un Pull Request en `dev` no cierra la Issue asociada.
+
+Cuando una Issue se completa en `dev` pero el cambio aún no se ha promovido a `main`, la Issue permanece abierta hasta que el cambio correspondiente se integre en `main` y se active el cierre automático, o hasta que se cierre manualmente tras revisión humana. El cierre de Issues siempre queda bajo control humano cuando corresponda.
 
 ### Nombres de ramas
 
