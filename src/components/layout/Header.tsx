@@ -15,7 +15,7 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="relative border-b border-border bg-surface">
       <div className="mx-auto flex h-16 max-w-container items-center justify-between gap-4 px-5 md:px-6">
         <Link
           href="/"
@@ -63,9 +63,8 @@ export function Header() {
           id={menuId}
           aria-label="Navegación principal"
           className={cn(
-            "flex flex-col gap-2 border-t border-border px-2 pb-4 md:border-0 md:flex-row md:items-center md:gap-6 md:pb-0",
-            open ? "flex" : "hidden",
-            "md:flex"
+            "absolute inset-x-0 top-full z-50 flex flex-col gap-2 border-b border-border bg-surface px-5 pb-4 md:static md:z-auto md:flex-row md:items-center md:gap-6 md:border-0 md:pb-0",
+            open ? "flex" : "hidden"
           )}
         >
           {NAV_ITEMS.map((item) => {
