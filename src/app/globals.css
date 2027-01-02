@@ -19,7 +19,7 @@
 
   /* --- Colores semánticos --- */
   --color-error: #F87171;
-  --color-success: #11D39D;
+  --color-success: var(--color-mint);
   --color-warning: #FBBF24;
   --color-info: #60A5FA;
 
@@ -42,7 +42,7 @@
   --radius-full: 9999px;
 
   /* --- Contenedor --- */
-  --max-width-container: 1200px;
+  --container-container: 1200px;
 
   /* --- Duraciones --- */
   --duration-fast: 150ms;
