@@ -1,1 +1,94 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens — ernestodev
+ * Fuente única de verdad para colores, tipografía, radios, duraciones y curvas.
+ * Los valores hex se definen una sola vez en @theme; las variables semánticas
+ * de :root referencian esos tokens sin duplicar valores.
+ */
+
+@theme {
+  /* --- Colores de marca --- */
+  --color-obsidian: #111111;
+  --color-emerald: #0A7558;
+  --color-jade: #0EA47A;
+  --color-mint: #11D39D;
+  --color-silver: #E7E7E7;
+  --color-slate: #6C7380;
+  --color-secondary-text: #A1AAB5;
+
+  /* --- Colores semánticos --- */
+  --color-error: #F87171;
+  --color-success: #11D39D;
+  --color-warning: #FBBF24;
+  --color-info: #60A5FA;
+
+  /* --- Tipografía --- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-hero: clamp(3rem, 5.3vw, 4.75rem);
+  --text-h2: clamp(2.25rem, 4.2vw, 4rem);
+  --text-h3: clamp(1.5rem, 2.5vw, 2rem);
+  --text-lead: clamp(1.3125rem, 2vw, 1.625rem);
+  --text-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --text-nav: 0.875rem;
+  --text-label: 0.8125rem;
+  --text-caption: 0.75rem;
+
+  /* --- Radios --- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* --- Contenedor --- */
+  --max-width-container: 1200px;
+
+  /* --- Duraciones --- */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-editorial: 450ms;
+  --duration-slow: 650ms;
+
+  /* --- Curvas --- */
+  --ease-out: ease-out;
+  --ease-in: ease-in;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Variables semánticas que referencian los tokens de marca (única fuente de verdad). */
+:root {
+  --color-background: var(--color-obsidian);
+  --color-surface: var(--color-obsidian);
+  --color-primary: var(--color-jade);
+  --color-primary-hover: var(--color-mint);
+  --color-accent-whatsapp: var(--color-emerald);
+  --color-text: var(--color-silver);
+  --color-text-secondary: var(--color-secondary-text);
+  --color-border: var(--color-slate);
+  --color-focus: var(--color-mint);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Respetar preferencia de movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
